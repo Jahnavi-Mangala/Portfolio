@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jahnavi Mangala | Engineering Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --bg: #020617;
+            --accent: #22d3ee;
+            --accent-soft: rgba(34, 211, 238, 0.12);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #f1f5f9;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Custom Cursor Spotlight */
+        #cursor-glow {
+            position: fixed;
+            top: 0; left: 0;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        #cursor-dot {
+            position: fixed;
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Grainy Overlay */
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(15px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent);
+            background: rgba(15, 23, 42, 0.6);
+            transform: translateY(-8px);
+        }
+
+        /* Text Reveal Animation */
+        .reveal-text {
+            background: linear-gradient(to right, #fff 50%, #334155 50%);
+            background-size: 200% 100%;
+            background-position-x: 100%;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            transition: background-position-x 1s ease-in-out;
+        }
+
+        .reveal-text.active {
+            background-position-x: 0%;
+        }
+
+        .stagger-reveal > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .stagger-reveal.active > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee Ticker */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-track {
+            display: flex;
+            width: 200%;
+            animation: marquee 25s linear infinite;
+        }
+
+        /* Refined Navigation */
+        .floating-nav {
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: fit-content;
+            max-width: 95vw;
+            white-space: nowrap;
+        }
+
+        .magnetic-btn {
+            display: inline-block;
+            transition: transform 0.2s linear;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500/30">
+
+    <div id="cursor-glow"></div>
+    <div id="cursor-dot"></div>
+    <div class="grain"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed floating-nav z-50 glass-card px-6 md:px-10 py-3 rounded-full flex items-center justify-between gap-6 md:gap-12 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] md:tracking-[0.3em]">
+        <div class="flex items-center gap-6 md:gap-10">
+            <a href="#about" class="hover:text-cyan-400 transition">About</a>
+            <a href="#projects" class="hover:text-cyan-400 transition">Projects</a>
+        </div>
+        <a href="#" class="text-base md:text-lg serif normal-case tracking-normal px-2 md:px-4">Jahnavi M<span class="text-cyan-400">.</span></a>
+        <div class="flex items-center gap-6 md:gap-10">
+            <a href="#expertise" class="hover:text-cyan-400 transition">Skills</a>
+            <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
+        <div class="text-center z-20">
+            <span class="text-cyan-400 text-xs font-bold tracking-[0.6em] uppercase mb-8 block stagger-reveal active">
+                Student & System Developer
+            </span>
+            <h1 class="text-7xl md:text-[11rem] serif italic leading-none mb-10 stagger-reveal active" style="transition-delay: 100ms;">
+                Simple <br> 
+                <span class="not-italic text-outline">Logic.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-400 text-lg md:text-xl font-light leading-relaxed stagger-reveal active" style="transition-delay: 200ms;">
+                I am <span class="text-white font-semibold">Jahnavi Mangala</span>, a B.Tech student who enjoys understanding problems deeply and converting them into simple, practical solutions.
+            </p>
+        </div>
+
+        <!-- Skills Ticker -->
+        <div class="absolute bottom-20 left-0 w-full overflow-hidden border-y border-white/5 py-6 bg-white/[0.01]">
+            <div class="marquee-track">
+                <div class="flex space-x-20 text-[10px] uppercase tracking-[0.5em] font-bold text-white/20 whitespace-nowrap">
+                    <span>Java Development</span> <span>Python Scripting</span> <span>DSA Fundamentals</span> <span>Full Stack Development</span> <span>Cloud Computing</span> <span>AI Fundamentals</span> <span>System Design</span>
+                </div>
+                <div class="flex space-x-20 text-[10px] uppercase tracking-[0.5em] font-bold text-white/20 whitespace-nowrap">
+                    <span>Java Development</span> <span>Python Scripting</span> <span>DSA Fundamentals</span> <span>Full Stack Development</span> <span>Cloud Computing</span> <span>AI Fundamentals</span> <span>System Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 space-y-56 pb-40">
+
+        <!-- About Section -->
+        <section id="about" class="grid lg:grid-cols-2 gap-24 items-center stagger-reveal">
+            <div class="relative group">
+                <div class="aspect-[4/5] bg-gradient-to-br from-cyan-900/10 to-transparent rounded-[3rem] border border-white/5 flex items-center justify-center overflow-hidden">
+                    <i class="fas fa-layer-group text-[15rem] text-white/[0.02] absolute transform -rotate-12"></i>
+                    <div class="p-12 text-center relative z-10">
+                        <h3 class="serif italic text-4xl mb-6 text-cyan-100">"Theory meets Application."</h3>
+                        <p class="text-slate-500 font-light text-sm uppercase tracking-widest">My Learning Mantra</p>
+                    </div>
+                </div>
+                <!-- Decorative element -->
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 glass-card rounded-2xl p-6 flex items-center justify-center text-center">
+                    <div>
+                        <span class="block text-2xl font-bold text-cyan-400">DEV</span>
+                        <span class="text-[8px] font-bold uppercase tracking-tighter text-slate-500">Problem Solver</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-10">
+                <div class="space-y-4">
+                    <h2 class="text-5xl serif italic">The Developer's Mindset</h2>
+                    <p class="text-cyan-400 font-bold uppercase text-[10px] tracking-[0.5em]">About Me</p>
+                </div>
+                <div class="space-y-6 text-slate-400 text-lg font-light leading-relaxed">
+                    <p class="reveal-text">
+                        I believe learning is most effective when theory meets application. I like breaking concepts down step by step, which also helps me communicate ideas clearly during presentations and teamwork.
+                    </p>
+                    <p class="reveal-text">
+                        I am particularly interested in technology-driven systems that improve everyday life—whether it’s helping students make better career decisions or building small yet meaningful digital tools.
+                    </p>
+                    <p class="reveal-text">
+                        I am currently focused on strengthening my technical fundamentals while building projects that solve real-world problems through logical, system-level thinking and robust software practices.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 pt-6">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <span class="block text-2xl font-bold text-white tracking-tighter">B.Tech</span>
+                        <span class="text-[9px] uppercase tracking-widest font-bold text-cyan-400">Pursuing Degree</span>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <span class="block text-2xl font-bold text-white tracking-tighter">Systems</span>
+                        <span class="text-[9px] uppercase tracking-widest font-bold text-cyan-400">Thinking Focus</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="space-y-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 stagger-reveal">
+                <div class="space-y-4">
+                    <h2 class="text-7xl serif italic">Showcase</h2>
+                    <p class="text-slate-500 uppercase text-[10px] font-bold tracking-[0.5em]">Building Practicality</p>
+                </div>
+                <p class="text-slate-500 text-sm max-w-xs font-light">Identifying real pain points and structuring them into usable platforms.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Project 1: Career Compass -->
+                <div class="glass-card rounded-[2.5rem] p-12 space-y-8 flex flex-col stagger-reveal">
+                    <div class="flex justify-between items-start">
+                        <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center text-indigo-400">
+                            <i class="fas fa-compass text-2xl"></i>
+                        </div>
+                        <span class="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Guidance Tool</span>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Career Compass</h3>
+                        <p class="text-slate-400 text-base font-light leading-relaxed mb-6">
+                            Designed to help students explore career paths and understand required skills, moving away from peer pressure toward clarity.
+                        </p>
+                        <ul class="text-[10px] space-y-2 text-slate-500 uppercase font-bold tracking-wider">
+                            <li><i class="fas fa-check text-indigo-400 mr-2"></i> Skill Exploration</li>
+                            <li><i class="fas fa-check text-indigo-400 mr-2"></i> Structured Guidance</li>
+                        </ul>
+                    </div>
+                    <div class="mt-auto pt-8 border-t border-white/5 italic text-[10px] text-slate-500">
+                        Learned: Identifying real student pain points & structured ideas.
+                    </div>
+                </div>
+
+                <!-- Project 2: Class Connect -->
+                <div class="glass-card rounded-[2.5rem] p-12 space-y-8 flex flex-col stagger-reveal" style="transition-delay: 200ms;">
+                    <div class="flex justify-between items-start">
+                        <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-purple-400">
+                            <i class="fas fa-chalkboard-user text-2xl"></i>
+                        </div>
+                        <span class="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Management</span>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Class Connect</h3>
+                        <p class="text-slate-400 text-base font-light leading-relaxed mb-6">
+                            A centralized platform for assignments and communication, simplifying the workflow between students and teachers.
+                        </p>
+                        <ul class="text-[10px] space-y-2 text-slate-500 uppercase font-bold tracking-wider">
+                            <li><i class="fas fa-check text-purple-400 mr-2"></i> Class Enrollment</li>
+                            <li><i class="fas fa-check text-purple-400 mr-2"></i> Assignment Sharing</li>
+                        </ul>
+                    </div>
+                    <div class="mt-auto pt-8 border-t border-white/5 italic text-[10px] text-slate-500">
+                        Learned: Understanding educational workflows & UI flow.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise & Certs -->
+        <section id="expertise" class="space-y-20">
+            <h2 class="text-5xl serif italic text-center">Tech & Certification</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl">
+                <!-- Certs -->
+                <div class="bg-slate-950 p-10 space-y-6 hover:bg-slate-900/50 transition duration-500 lg:col-span-2 text-center sm:text-left">
+                    <h4 class="text-cyan-400 font-bold tracking-widest uppercase text-xs">Credentials & Expertise</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="text-sm font-light bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1">Java / Python</p>
+                            <p class="text-[10px] text-slate-500 uppercase">Core Languages</p>
+                        </div>
+                        <div class="text-sm font-light bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1">Data Structures (DSA)</p>
+                            <p class="text-[10px] text-slate-500 uppercase">Logic & Optimization</p>
+                        </div>
+                        <div class="text-sm font-light bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1">C Programming</p>
+                            <p class="text-[10px] text-slate-500 uppercase">Lab Certified</p>
+                        </div>
+                        <div class="text-sm font-light bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1">Cloud Computing</p>
+                            <p class="text-[10px] text-slate-500 uppercase">NPTEL Certified</p>
+                        </div>
+                        <div class="text-sm font-light bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1">Artificial Intelligence</p>
+                            <p class="text-[10px] text-slate-500 uppercase">NPTEL Certified</p>
+                        </div>
+                        <div class="text-sm font-light bg-white/5 p-4 rounded-xl border border-white/5">
+                            <p class="text-white font-bold mb-1">Employability Skills</p>
+                            <p class="text-[10px] text-slate-500 uppercase">Wadhwani Foundation</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Technical -->
+                <div class="bg-slate-950 p-10 space-y-6 hover:bg-slate-900/50 transition duration-500">
+                    <h4 class="text-cyan-400 font-bold tracking-widest uppercase text-xs">Stack</h4>
+                    <ul class="space-y-3 text-sm font-light text-slate-400">
+                        <li>Java / Python / C</li>
+                        <li>HTML / CSS / JS</li>
+                        <li>Database SQL</li>
+                        <li>DSA Algorithms</li>
+                    </ul>
+                </div>
+                <!-- Skills -->
+                <div class="bg-slate-950 p-10 space-y-6 hover:bg-slate-900/50 transition duration-500">
+                    <h4 class="text-cyan-400 font-bold tracking-widest uppercase text-xs">Conceptual</h4>
+                    <ul class="space-y-3 text-sm font-light text-slate-400">
+                        <li>Problem Analysis</li>
+                        <li>Logic Building</li>
+                        <li>Technical Writing</li>
+                        <li>JAM Speaking</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="px-6 py-40 border-t border-white/5 text-center">
+        <div class="max-w-4xl mx-auto space-y-12">
+            <h2 class="text-7xl md:text-9xl serif italic leading-none reveal-text">Reach Out.</h2>
+            <p class="text-lg text-slate-500 font-light italic">To grow as a skilled and thoughtful developer by building practical solutions.</p>
+            
+            <div class="pt-20">
+                <a href="mailto:jahnavi.m.narayana@gmail.com" class="magnetic-btn text-2xl font-bold border-b border-cyan-400 pb-2 hover:text-cyan-400 transition-all">
+                    jahnavi.m.narayana@gmail.com
+                </a>
+            </div>
+
+            <div class="flex justify-center space-x-12 pt-16 text-slate-500 font-bold uppercase text-[10px] tracking-[0.4em]">
+                <a href="https://github.com/Jahnavi-Mangala" target="_blank" class="hover:text-white transition">GitHub</a>
+                <a href="#projects" class="hover:text-white transition">Portfolio</a>
+                <a href="#expertise" class="hover:text-white transition">Expertise</a>
+            </div>
+
+            <div class="pt-32 text-slate-700 text-[10px] font-bold uppercase tracking-[0.5em]">
+                &copy; 2026 Jahnavi Mangala &bull; Built with Logic
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const glow = document.getElementById('cursor-glow');
+        const dot = document.getElementById('cursor-dot');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            glow.style.left = x + 'px';
+            glow.style.top = y + 'px';
+            dot.style.left = x + 'px';
+            dot.style.top = y + 'px';
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    entry.target.querySelectorAll('.reveal-text').forEach(rt => rt.classList.add('active'));
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.stagger-reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.reveal-text').forEach(el => observer.observe(el));
+
+        // Magnetic Effect
+        document.querySelectorAll('.magnetic-btn, .glass-card').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width/2) * 0.15;
+                const y = (e.clientY - rect.top - rect.height/2) * 0.15;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0, 0)`;
+            });
+        });
+    </script>
+</body>
+</html>
